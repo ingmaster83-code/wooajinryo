@@ -9,6 +9,11 @@ MIN_ITEM_H = 10      # 항목 페이지 최소 병원 수
 MIN_ITEM_SIDO_H = 50  # 항목×시도 페이지를 만드는 항목의 전국 최소 병원 수
 MIN_SIDO_N = 4        # 항목×시도 페이지 최소 병원 수
 MIN_HOSP_ITEMS = 10   # 병원 페이지 최소 신고 항목 수
+# 우아병원 연결: data/xl_hospital.json = {"시도|시군구|병원명": "/h/.../"} (link_medical.py 가 우아병원 빌드 결과에서 만든다)
+try:
+    XL_HOSP = json.load(open(ROOT / "data" / "xl_hospital.json", encoding="utf-8"))
+except Exception:
+    XL_HOSP = {}
 
 POP = {  # 설명 문구(대표 항목)
  "MX1220000": "도수치료는 치료사가 손으로 관절·근육을 교정하는 물리치료로 건강보험이 적용되지 않는 대표적인 비급여 항목입니다. 병원마다 치료 시간(보통 30~60분)과 치료사 경력에 따라 가격이 크게 달라 같은 지역에서도 몇 배 차이가 나기도 합니다. 실손보험 청구 조건은 보험사와 약관마다 다르니 청구 전 확인하세요.",
@@ -100,6 +105,10 @@ def load():
         if s in used: s = s + "-" + slugify(o.sgg)
         if s in used: s = s + "-" + str(o.i)
         used.add(s); o.slug = s
+    try:  # 우아병원이 이 병원 가격표 페이지로 링크할 수 있게 슬러그를 내보낸다
+        json.dump({"%s|%s|%s" % (o.sido, o.sgg, o.name): o.slug for o in hs if len(o.rows) >= MIN_HOSP_ITEMS}, open(ROOT / "data" / "xl_slugs.json", "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
     for o in its:
         reps = [rep(mn, mx) for _, mn, mx in o.rows if mx > 0]
         o.reps = sorted(reps)
@@ -264,7 +273,7 @@ def page_hospital(h, ITEMS):
 {ad()}
 <h2 class="group-title">📋 분류별 비급여 가격</h2>
 {"".join(sections)}
-{chips([(f"{h.sido} {h.sgg} 병원", f"/region/{h.sido}/{h.sgg}/"), (f"{h.sido} 병원", f"/region/{h.sido}/")])}
+{chips(([("🏥 진료시간·전화·진료과 보기", "https://wooahospital.wooahouse.com" + XL_HOSP["%s|%s|%s" % (h.sido, h.sgg, h.name)])] if "%s|%s|%s" % (h.sido, h.sgg, h.name) in XL_HOSP else []) + [(f"{h.sido} {h.sgg} 병원", f"/region/{h.sido}/{h.sgg}/"), (f"{h.sido} 병원", f"/region/{h.sido}/")])}
 <div class="note-box">가격은 병원이 건강보험심사평가원에 신고한 최저~최고 금액이며 전국 중앙값은 병원급 의료기관 신고 가격의 중앙값입니다. 실제 청구액은 환자 상태·재료·시술 범위에 따라 다르므로 방문 전에 확인하세요.</div>
 """
     faq = []
