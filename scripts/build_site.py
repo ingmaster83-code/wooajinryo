@@ -412,7 +412,7 @@ def page_about(meta):
 <h2 class="group-title">🧮 통계 계산</h2>
 <p class="lead">항목별 중앙값·평균·분포는 병원급 신고 가격의 대표 가격(최저·최고 중간값)으로 계산합니다. 병원 페이지의 ‘전국 중앙값 대비’는 신고 병원 10곳 이상인 항목만 비교합니다.</p>
 <h2 class="group-title">📬 문의·정정</h2>
-<p class="lead">오류 제보와 정정 요청은 <a href="mailto:ingmaster83@gmail.com">ingmaster83@gmail.com</a> 으로 보내 주세요.</p>
+<p class="lead">오류 제보와 정정 요청은 <a href="mailto:wooahouse02@gmail.com">wooahouse02@gmail.com</a> 으로 보내 주세요.</p>
 """
     write("/about/", layout("/about/", "데이터 설명 — 출처와 한계", "우아진료비가 사용하는 건강보험심사평가원 비급여 자료의 출처, 병원급 한정 범위, 가격 계산 방식과 한계.", body, None, [("홈", "/"), ("데이터 설명", "/about/")]), "0.5")
 
@@ -423,7 +423,7 @@ def page_privacy():
 <h3>자동 수집 정보</h3><p class="lead">서비스 개선을 위해 Google Analytics로 방문자 수·페이지뷰 등 익명 통계를 수집하며, Google AdSense와 쿠팡 파트너스는 맞춤 광고를 위해 쿠키를 사용할 수 있습니다. 쿠키는 브라우저 설정에서 비활성화할 수 있습니다. (<a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>, <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>)</p>
 <h3>공공데이터</h3><p class="lead">서비스는 건강보험심사평가원이 공개한 의료기관의 비급여 가격 신고 자료만 사용하며 환자 개인정보는 포함하지 않습니다.</p>
 <h3>쿠팡 파트너스</h3><p class="lead">일부 페이지에는 쿠팡 파트너스 활동의 일환으로 광고가 포함되어 있으며 이에 따른 수수료를 제공받을 수 있습니다.</p>
-<h3>문의</h3><p class="lead"><a href="mailto:ingmaster83@gmail.com">ingmaster83@gmail.com</a></p>
+<h3>문의</h3><p class="lead"><a href="mailto:wooahouse02@gmail.com">wooahouse02@gmail.com</a></p>
 <p class="note">최종 수정일: 2026년 10월 19일</p>
 """
     write("/privacy/", layout("/privacy/", "개인정보처리방침", "우아진료비 개인정보처리방침", body, None, [("홈", "/"), ("개인정보처리방침", "/privacy/")]), sitemap=False)
